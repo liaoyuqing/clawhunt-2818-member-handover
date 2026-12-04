@@ -48,6 +48,7 @@ def build_client() -> TestClient:
         claim_window_hours=48,
         auto_create_schema=True,
         bootstrap_seed=False,
+        dev_endpoints_enabled=True,
     )
     app = create_app(settings)
     with app.state.session_factory() as session:

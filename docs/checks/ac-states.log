@@ -11,8 +11,8 @@ AC2,72h 再扫描新增提醒,0,0,api /reminders/scan
 AC2,48h 未领取提醒总条数,1,1,api /reminders?kind=handover_unclaimed_48h
 AC2,提醒接收人角色,"supervisor","supervisor",api /reminders
 AC1,领取后状态,"claimed","claimed",api POST /handover/tickets/{id}/claim
-AC3,企业 member_manager 写入,"cf760741-d951-4ece-9a44-4424ef0bd1bd","cf760741-d951-4ece-9a44-4424ef0bd1bd",api /companies/{id}
-AC3,企业续约负责人（招商顾问）,"a1a8d8f9-9261-4262-86c2-b252b7dd1831","a1a8d8f9-9261-4262-86c2-b252b7dd1831",api /companies/{id}
+AC3,企业 member_manager 写入,"87d8776e-ddeb-405c-bd9d-3c83b203317e","87d8776e-ddeb-405c-bd9d-3c83b203317e",api /companies/{id}
+AC3,企业续约负责人（招商顾问）,"139197fc-271a-4ef9-ba1a-694dabc4bfe1","139197fc-271a-4ef9-ba1a-694dabc4bfe1",api /companies/{id}
 AC3,两字段互不相同,true,true,api /companies/{id}
 AC3,企业状态,"active_member","active_member",api /companies/{id}
 AC3,在籍会员列表可见,true,true,api /companies?status=active_member

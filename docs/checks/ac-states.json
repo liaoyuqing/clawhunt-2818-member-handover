@@ -106,16 +106,16 @@
   {
     "ac": "AC3",
     "item": "企业 member_manager 写入",
-    "expected": "cf760741-d951-4ece-9a44-4424ef0bd1bd",
-    "actual": "cf760741-d951-4ece-9a44-4424ef0bd1bd",
+    "expected": "87d8776e-ddeb-405c-bd9d-3c83b203317e",
+    "actual": "87d8776e-ddeb-405c-bd9d-3c83b203317e",
     "evidence": "api /companies/{id}",
     "pass": true
   },
   {
     "ac": "AC3",
     "item": "企业续约负责人（招商顾问）",
-    "expected": "a1a8d8f9-9261-4262-86c2-b252b7dd1831",
-    "actual": "a1a8d8f9-9261-4262-86c2-b252b7dd1831",
+    "expected": "139197fc-271a-4ef9-ba1a-694dabc4bfe1",
+    "actual": "139197fc-271a-4ef9-ba1a-694dabc4bfe1",
     "evidence": "api /companies/{id}",
     "pass": true
   },

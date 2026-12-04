@@ -127,7 +127,7 @@ python -m pytest -q --ignore=tests/test_ui_handover_page.py
 | S3-SOP SOP 引擎 | `sop_instance` 表 + `POST` 领取时落一条 `NEW_MEMBER_ONBOARDING` 实例 | 改为调用 SOP 引擎的实例创建接口，幂等键 `(org_id, template_code, company_id)` |
 
 Mock 边界：不连外部服务、不发真实通知（提醒只落 `notification` 表，channel=inbox），
-时钟通过 `/api/v1/clock/{set,advance}` 可控，便于复现 48 小时边界。
+时钟通过 `/api/v1/clock/{set,advance}` 可控，便于复现 48 小时边界；这些联调端点（含 `/api/v1/system/reset`）默认关闭，需要时以 `APP_DEV_ENDPOINTS=1` 启动，生产不暴露。
 
 ## 6. 已知边界
 

@@ -41,6 +41,7 @@ def _settings(tmp_path: Path, name: str) -> Settings:
             bootstrap_seed=False,
             echo_sql=False,
             db_schema=(os.getenv("APP_DB_SCHEMA") or "").strip() or None,
+            dev_endpoints_enabled=True,
         )
     db_path = (tmp_path / f"{name}.db").as_posix()
     return Settings(
@@ -49,6 +50,7 @@ def _settings(tmp_path: Path, name: str) -> Settings:
         auto_create_schema=True,
         bootstrap_seed=False,
         echo_sql=False,
+        dev_endpoints_enabled=True,
     )
 
 

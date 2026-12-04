@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -14,6 +14,13 @@ from app.services.seed import ensure_reference_data
 router = APIRouter(prefix="/api/v1", tags=["system"])
 
 
+def require_dev_endpoints(settings: Settings = Depends(get_settings)) -> None:
+    """联调/用例端点默认关闭；未开启时 /clock/* 与 /system/reset 一律 404。"""
+
+    if not settings.dev_endpoints_enabled:
+        raise HTTPException(status_code=404, detail="Not Found")
+
+
 @router.get("/health")
 def health() -> dict:
     return {"status": "ok", "service": "member-space-handover"}
@@ -23,6 +30,7 @@ def health() -> dict:
 def get_clock_state(
     clock: Clock = Depends(get_clock),
     settings: Settings = Depends(get_settings),
+    _dev: None = Depends(require_dev_endpoints),
 ) -> ClockView:
     """可控时钟读数；controlled 表示是否被用例拨动过。"""
 
@@ -33,6 +41,7 @@ def get_clock_state(
 def set_clock(
     body: ClockSetRequest,
     clock: Clock = Depends(get_clock),
+    _dev: None = Depends(require_dev_endpoints),
 ) -> ClockView:
     clock.set(body.now)
     return ClockView(now=clock.now(), controlled=clock.controlled)
@@ -42,6 +51,7 @@ def set_clock(
 def advance_clock(
     body: ClockAdvanceRequest,
     clock: Clock = Depends(get_clock),
+    _dev: None = Depends(require_dev_endpoints),
 ) -> ClockView:
     clock.advance(hours=body.hours, minutes=body.minutes)
     return ClockView(now=clock.now(), controlled=clock.controlled)
@@ -93,6 +103,7 @@ def reset(
     session: Session = Depends(get_session),
     clock: Clock = Depends(get_clock),
     settings: Settings = Depends(get_settings),
+    _dev: None = Depends(require_dev_endpoints),
 ) -> dict:
     """清空业务数据并重建基线（仅供联调与用例使用）。"""
 

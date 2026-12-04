@@ -34,6 +34,8 @@ class Settings:
     echo_sql: bool = False
     # PostgreSQL 专用：联调库上多个工单共用一个实例，用独立 schema 隔离
     db_schema: str | None = None
+    # 联调/用例专用端点（/clock/*、/system/reset）：默认关闭，生产不暴露
+    dev_endpoints_enabled: bool = False
 
 
 def load_settings() -> Settings:
@@ -52,6 +54,7 @@ def load_settings() -> Settings:
         bootstrap_seed=_flag("APP_BOOTSTRAP", "0"),
         echo_sql=_flag("APP_ECHO_SQL", "0"),
         db_schema=(os.getenv("APP_DB_SCHEMA") or "").strip() or None,
+        dev_endpoints_enabled=_flag("APP_DEV_ENDPOINTS", "0"),
     )
 
 

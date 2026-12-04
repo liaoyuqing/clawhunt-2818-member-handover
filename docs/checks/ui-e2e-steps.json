@@ -20,8 +20,8 @@
     "step": "api_cross_check",
     "ticket_status": "completed",
     "company_status": "active_member",
-    "member_manager_id": "88a9bcab-5328-42f2-bebd-b20f690a1b01",
-    "renewal_owner_id": "4ac32f54-e090-4a37-a1d9-6419df04ef3c",
+    "member_manager_id": "846471b9-b43f-4011-8c86-f5217dd2ca21",
+    "renewal_owner_id": "b734f7d0-7661-4684-a888-66ed68ec36de",
     "sop_instances": 1
   }
 ]
