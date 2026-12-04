@@ -1,0 +1,178 @@
+[
+  {
+    "ac": "AC1",
+    "item": "人员基线（2 名会员经理）",
+    "expected": 2,
+    "actual": 2,
+    "evidence": "api /api/v1/staff",
+    "pass": true
+  },
+  {
+    "ac": "AC1",
+    "item": "交接单初始状态",
+    "expected": "pending_claim",
+    "actual": "pending_claim",
+    "evidence": "api /handover/tickets/{id}",
+    "pass": true
+  },
+  {
+    "ac": "AC1",
+    "item": "交接单任务项数",
+    "expected": 3,
+    "actual": 3,
+    "evidence": "api /handover/tickets/{id}",
+    "pass": true
+  },
+  {
+    "ac": "AC1",
+    "item": "任务标题序列",
+    "expected": [
+      "欢迎礼包",
+      "能力卡共建",
+      "首月资源推荐"
+    ],
+    "actual": [
+      "欢迎礼包",
+      "能力卡共建",
+      "首月资源推荐"
+    ],
+    "evidence": "api /handover/tickets/{id}",
+    "pass": true
+  },
+  {
+    "ac": "AC1",
+    "item": "领取前商机卡文案",
+    "expected": "待会员经理领取",
+    "actual": "待会员经理领取",
+    "evidence": "api /handover/tickets/{id}/opportunity",
+    "pass": true
+  },
+  {
+    "ac": "AC2",
+    "item": "47h59m 时提醒条数",
+    "expected": 0,
+    "actual": 0,
+    "evidence": "api /reminders/scan",
+    "pass": true
+  },
+  {
+    "ac": "AC2",
+    "item": "48h 整扫描新增提醒",
+    "expected": 1,
+    "actual": 1,
+    "evidence": "api /reminders/scan",
+    "pass": true
+  },
+  {
+    "ac": "AC2",
+    "item": "重复扫描新增提醒",
+    "expected": 0,
+    "actual": 0,
+    "evidence": "api /reminders/scan",
+    "pass": true
+  },
+  {
+    "ac": "AC2",
+    "item": "72h 再扫描新增提醒",
+    "expected": 0,
+    "actual": 0,
+    "evidence": "api /reminders/scan",
+    "pass": true
+  },
+  {
+    "ac": "AC2",
+    "item": "48h 未领取提醒总条数",
+    "expected": 1,
+    "actual": 1,
+    "evidence": "api /reminders?kind=handover_unclaimed_48h",
+    "pass": true
+  },
+  {
+    "ac": "AC2",
+    "item": "提醒接收人角色",
+    "expected": "supervisor",
+    "actual": "supervisor",
+    "evidence": "api /reminders",
+    "pass": true
+  },
+  {
+    "ac": "AC1",
+    "item": "领取后状态",
+    "expected": "claimed",
+    "actual": "claimed",
+    "evidence": "api POST /handover/tickets/{id}/claim",
+    "pass": true
+  },
+  {
+    "ac": "AC3",
+    "item": "企业 member_manager 写入",
+    "expected": "cf760741-d951-4ece-9a44-4424ef0bd1bd",
+    "actual": "cf760741-d951-4ece-9a44-4424ef0bd1bd",
+    "evidence": "api /companies/{id}",
+    "pass": true
+  },
+  {
+    "ac": "AC3",
+    "item": "企业续约负责人（招商顾问）",
+    "expected": "a1a8d8f9-9261-4262-86c2-b252b7dd1831",
+    "actual": "a1a8d8f9-9261-4262-86c2-b252b7dd1831",
+    "evidence": "api /companies/{id}",
+    "pass": true
+  },
+  {
+    "ac": "AC3",
+    "item": "两字段互不相同",
+    "expected": true,
+    "actual": true,
+    "evidence": "api /companies/{id}",
+    "pass": true
+  },
+  {
+    "ac": "AC3",
+    "item": "企业状态",
+    "expected": "active_member",
+    "actual": "active_member",
+    "evidence": "api /companies/{id}",
+    "pass": true
+  },
+  {
+    "ac": "AC3",
+    "item": "在籍会员列表可见",
+    "expected": true,
+    "actual": true,
+    "evidence": "api /companies?status=active_member",
+    "pass": true
+  },
+  {
+    "ac": "AC4",
+    "item": "入会 SOP 实例数（领取后）",
+    "expected": 1,
+    "actual": 1,
+    "evidence": "api /sop/instances?company_id=...",
+    "pass": true
+  },
+  {
+    "ac": "AC4",
+    "item": "SOP 模板编码",
+    "expected": "NEW_MEMBER_ONBOARDING",
+    "actual": "NEW_MEMBER_ONBOARDING",
+    "evidence": "api /sop/instances",
+    "pass": true
+  },
+  {
+    "ac": "AC1",
+    "item": "三项任务完成后的状态",
+    "expected": "completed",
+    "actual": "completed",
+    "evidence": "api POST /handover/tickets/{id}/tasks/{kind}/complete",
+    "pass": true
+  },
+  {
+    "ac": "AC4",
+    "item": "任务推进后 SOP 实例数",
+    "expected": 1,
+    "actual": 1,
+    "evidence": "api /sop/instances",
+    "pass": true
+  }
+]

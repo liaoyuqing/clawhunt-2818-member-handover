@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>会员空间平台 · 招商交接工作台</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+           background: #f5f6f8; color: #1f2329; }
+    header { background: #0052d9; color: #fff; padding: 14px 24px; font-size: 16px; font-weight: 600; }
+    main { max-width: 1080px; margin: 20px auto; padding: 0 16px 48px; }
+    .toolbar { display: flex; gap: 16px; align-items: center; margin-bottom: 16px;
+               font-size: 13px; color: #55585e; }
+    .ticket { background: #fff; border-radius: 8px; padding: 16px 20px; margin-bottom: 14px;
+              box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .ticket-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .ticket-title { font-size: 16px; font-weight: 600; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px;
+             background: #eef1f6; color: #333; }
+    .badge.pending_claim { background: #fff1e9; color: #b34d00; }
+    .badge.claimed { background: #e8f3ff; color: #0052d9; }
+    .badge.completed { background: #e8f9ef; color: #087f3a; }
+    .meta { margin: 10px 0; font-size: 13px; color: #55585e; line-height: 1.9; }
+    .card { background: #f8f9fb; border: 1px dashed #d5d9e0; border-radius: 6px;
+            padding: 8px 12px; font-size: 13px; }
+    ul.tasks { list-style: none; padding: 0; margin: 12px 0 0; }
+    ul.tasks li { display: flex; align-items: center; gap: 10px; padding: 8px 0;
+                  border-top: 1px solid #f0f1f3; font-size: 14px; }
+    ul.tasks li.done .task-title { text-decoration: line-through; color: #8a8f99; }
+    button { border: 0; border-radius: 4px; padding: 6px 14px; font-size: 13px; cursor: pointer; }
+    button.primary { background: #0052d9; color: #fff; }
+    button.ghost { background: #f0f1f3; color: #1f2329; }
+    button:disabled { background: #e7e9ed; color: #9aa0aa; cursor: not-allowed; }
+    .empty { background: #fff; border-radius: 8px; padding: 40px; text-align: center; color: #8a8f99; }
+    #toast { position: fixed; right: 20px; bottom: 20px; background: #1f2329; color: #fff;
+             padding: 10px 16px; border-radius: 6px; font-size: 13px; display: none; }
+  </style>
+</head>
+<body data-viewer-id="{{ viewer.id if viewer else '' }}">
+  <header>会员空间平台 · 招商交接工作台</header>
+  <main>
+    <div class="toolbar">
+      <span data-testid="viewer">当前操作人：{{ viewer.display_name if viewer else '未选择' }}
+        （{{ viewer_role_label }}）</span>
+      <span data-testid="handover-count">交接单 {{ tickets | length }} 条</span>
+    </div>
+    {% if tickets %}
+    {% for ticket in tickets %}
+    <section class="ticket" data-testid="ticket-row" data-ticket-id="{{ ticket.id }}"
+             data-ticket-status="{{ ticket.status }}">
+      <div class="ticket-head">
+        <div class="ticket-title" data-testid="ticket-title">{{ ticket.code }} · {{ ticket.title }}</div>
+        <span class="badge {{ ticket.status }}" data-testid="ticket-status">{{ ticket.status_label }}</span>
+      </div>
+      <div class="meta">企业：<span data-testid="company-name">{{ ticket.company_name }}</span>
+        · 产业方向：{{ ticket.industry_direction }}</div>
+      <div class="card" data-testid="opp-card" data-card-status="{{ ticket.opportunity_card_status }}">
+        商机卡：{{ ticket.opportunity_card_label }}</div>
+      <div class="meta">指派会员经理：
+        <span data-testid="assigned-manager">{{ ticket.assigned_manager_name }}</span>
+        {% if ticket.can_claim %}
+        <button class="primary" data-act="claim" data-ticket="{{ ticket.id }}"
+                data-operator="{{ viewer.id }}" data-testid="claim-ticket">领取交接单</button>
+        {% endif %}
+      </div>
+      <ul class="tasks">
+        {% for task in ticket.tasks %}
+        <li class="{{ 'done' if task.status == 'done' else '' }}"
+            data-testid="task-{{ task.kind }}" data-task-status="{{ task.status }}">
+          <span class="task-title">{{ task.seq }}. {{ task.title }}</span>
+          <span class="badge" data-testid="task-status-{{ task.kind }}">
+            {{ '已完成' if task.status == 'done' else '待完成' }}</span>
+          {% if task.status == 'done' %}
+          <button class="ghost" disabled data-testid="done-{{ task.kind }}">已完成</button>
+          {% elif ticket.can_complete %}
+          <button class="ghost" data-act="complete" data-kind="{{ task.kind }}"
+                  data-ticket="{{ ticket.id }}" data-operator="{{ viewer.id }}"
+                  data-testid="complete-{{ task.kind }}">完成</button>
+          {% else %}
+          <button class="ghost" disabled>完成</button>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+    {% else %}
+    <div class="empty" data-testid="empty">暂无交接单</div>
+    {% endif %}
+  </main>
+  <div id="toast"></div>
+  <script>
+    async function act(url, payload, method) {
+      const resp = await fetch(url, {
+        method: method || 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        const box = document.getElementById('toast');
+        box.textContent = '操作失败：' + (data.message || resp.status);
+        box.style.display = 'block';
+        document.body.setAttribute('data-last-error', data.code || String(resp.status));
+        return;
+      }
+      document.body.setAttribute('data-last-ok', data.status || 'ok');
+      location.reload();
+    }
+    document.addEventListener('click', function (ev) {
+      const btn = ev.target.closest('button[data-act]');
+      if (!btn) { return; }
+      const action = btn.getAttribute('data-act');
+      const ticketId = btn.getAttribute('data-ticket');
+      const operator = btn.getAttribute('data-operator');
+      if (action === 'claim') {
+        act('/api/v1/handover/tickets/' + ticketId + '/claim', { manager_id: operator });
+      } else if (action === 'complete') {
+        const kind = btn.getAttribute('data-kind');
+        act('/api/v1/handover/tickets/' + ticketId + '/tasks/' + kind + '/complete',
+            { operator_id: operator });
+      }
+    });
+  </script>
+</body>
+</html>

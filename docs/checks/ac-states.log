@@ -1,0 +1,22 @@
+AC,check_item,expected,actual,evidence
+AC1,人员基线（2 名会员经理）,2,2,api /api/v1/staff
+AC1,交接单初始状态,"pending_claim","pending_claim",api /handover/tickets/{id}
+AC1,交接单任务项数,3,3,api /handover/tickets/{id}
+AC1,任务标题序列,["欢迎礼包", "能力卡共建", "首月资源推荐"],["欢迎礼包", "能力卡共建", "首月资源推荐"],api /handover/tickets/{id}
+AC1,领取前商机卡文案,"待会员经理领取","待会员经理领取",api /handover/tickets/{id}/opportunity
+AC2,47h59m 时提醒条数,0,0,api /reminders/scan
+AC2,48h 整扫描新增提醒,1,1,api /reminders/scan
+AC2,重复扫描新增提醒,0,0,api /reminders/scan
+AC2,72h 再扫描新增提醒,0,0,api /reminders/scan
+AC2,48h 未领取提醒总条数,1,1,api /reminders?kind=handover_unclaimed_48h
+AC2,提醒接收人角色,"supervisor","supervisor",api /reminders
+AC1,领取后状态,"claimed","claimed",api POST /handover/tickets/{id}/claim
+AC3,企业 member_manager 写入,"cf760741-d951-4ece-9a44-4424ef0bd1bd","cf760741-d951-4ece-9a44-4424ef0bd1bd",api /companies/{id}
+AC3,企业续约负责人（招商顾问）,"a1a8d8f9-9261-4262-86c2-b252b7dd1831","a1a8d8f9-9261-4262-86c2-b252b7dd1831",api /companies/{id}
+AC3,两字段互不相同,true,true,api /companies/{id}
+AC3,企业状态,"active_member","active_member",api /companies/{id}
+AC3,在籍会员列表可见,true,true,api /companies?status=active_member
+AC4,入会 SOP 实例数（领取后）,1,1,api /sop/instances?company_id=...
+AC4,SOP 模板编码,"NEW_MEMBER_ONBOARDING","NEW_MEMBER_ONBOARDING",api /sop/instances
+AC1,三项任务完成后的状态,"completed","completed",api POST /handover/tickets/{id}/tasks/{kind}/complete
+AC4,任务推进后 SOP 实例数,1,1,api /sop/instances
